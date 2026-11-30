@@ -5,7 +5,6 @@ Red social universitaria para la comunidad de la Universidad Central del Ecuador
 > **Estado:** estructura inicial del proyecto. La autenticación institucional, el muro, los foros y el marketplace todavía deben implementarse. No usar en producción hasta completar seguridad, privacidad, moderación y pruebas.
 >
 ## Diseño y prototipos (Figma)
-
 Enlaces para ver y probar los diseños y prototipos de **ConectaUCE**:
 
 - **Archivo completo en Figma (Diseño):** [Ver archivo de diseño](https://www.figma.com/design/AxLrTVs32MX7PxaTto2G1W)
