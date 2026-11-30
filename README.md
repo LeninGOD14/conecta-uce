@@ -3,7 +3,16 @@
 Red social universitaria para la comunidad de la Universidad Central del Ecuador.
 
 > **Estado:** estructura inicial del proyecto. La autenticación institucional, el muro, los foros y el marketplace todavía deben implementarse. No usar en producción hasta completar seguridad, privacidad, moderación y pruebas.
+>
+## Diseño y prototipos (Figma)
+Enlaces para ver y probar los diseños y prototipos de **ConectaUCE**:
 
+- **Archivo completo en Figma (Diseño):** [Ver archivo de diseño](https://www.figma.com/design/AxLrTVs32MX7PxaTto2G1W)
+- **Prototipo Móvil (ConectaUCE App Flow · Celular 390×844):** [Probar flujo móvil](https://www.figma.com/proto/AxLrTVs32MX7PxaTto2G1W/ConectaUCE-Mobile?node-id=3-2&starting-point-node-id=3-2)
+- **Prototipo Web (ConectaUCE Web Flow · Desktop 1440×900):** [Probar flujo web](https://www.figma.com/proto/AxLrTVs32MX7PxaTto2G1W/ConectaUCE-Mobile?node-id=37-12&starting-point-node-id=37-12)
+- **Ir directo al Apartado 04 Web en el lienzo:** [Abrir sección Web](https://www.figma.com/design/AxLrTVs32MX7PxaTto2G1W/ConectaUCE-Mobile?node-id=37-12)
+
+> **Nota para el equipo:** Verifica en *Share* dentro de Figma que **Anyone with the link → can view** esté activo para que todos puedan abrir el archivo y ambos prototipos sin pedir acceso.
 ## 1. Arquitectura elegida
 
 ConectaUCE utiliza un **monolito modular** en el backend y aplicaciones cliente separadas:
