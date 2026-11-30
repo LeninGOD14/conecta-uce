@@ -42,3 +42,7 @@ Thumbs.db
 # Test / coverage
 coverage/
 **/coverage/
+
+# Local file uploads
+uploads/
+**/uploads/
