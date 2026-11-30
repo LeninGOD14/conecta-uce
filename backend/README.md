@@ -80,6 +80,17 @@ curl -i -X POST http://localhost:8080/api/v1/auth/login \
   -d '{"email":"prueba@uce.edu.ec","password":"ConectaUCE_dev_2026"}'
 ```
 
+### Página de prueba
+
+Con el backend en marcha, desde la raíz del repo:
+
+```bash
+npm install
+npm run dev:web
+```
+
+Abre http://localhost:5173/auth-test.html. Permite iniciar sesión, ver el usuario y el contenido del JWT, renovar el token y cerrar sesión. El botón **Ejecutar todo** comprueba los criterios del issue #1 uno por uno. Es solo para desarrollo: no entra en el build de producción y no reemplaza la pantalla de login real (issue #2).
+
 ## Migraciones
 
 Flyway administra el esquema en `src/main/resources/db/migration`. Nunca edites una migración que ya se haya ejecutado en un entorno compartido; crea otra migración con el siguiente número.

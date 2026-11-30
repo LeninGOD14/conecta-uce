@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>ConectaUCE · Prueba de login</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <span class="brand"><span class="brand-mark">C</span>Conecta<span class="accent">UCE</span></span>
+        <span class="tag">Página de prueba · solo desarrollo</span>
+        <span class="api-status" id="api-status"><span class="dot"></span>Conectando API…</span>
+      </header>
+
+      <section class="grid">
+        <!-- Columna izquierda: login y sesión -->
+        <div class="col">
+          <article class="card">
+            <h2>Iniciar sesión</h2>
+            <p class="hint">Usuario del perfil <code>dev</code> ya cargado.</p>
+            <form id="login-form" novalidate>
+              <label>Correo institucional
+                <input id="email" type="email" autocomplete="username" value="prueba@uce.edu.ec" />
+              </label>
+              <label>Contraseña
+                <input id="password" type="password" autocomplete="current-password" value="ConectaUCE_dev_2026" />
+              </label>
+              <button class="btn primary" type="submit">Entrar</button>
+            </form>
+            <div class="quick">
+              <span class="hint">Casos de error rápidos:</span>
+              <button class="btn small" data-case="wrong-password" type="button">Contraseña incorrecta</button>
+              <button class="btn small" data-case="unknown-email" type="button">Correo inexistente</button>
+              <button class="btn small" data-case="gmail" type="button">Correo @gmail.com</button>
+              <button class="btn small" data-case="empty" type="button">Campos vacíos</button>
+            </div>
+          </article>
+
+          <article class="card" id="session-card">
+            <h2>Sesión</h2>
+            <p class="hint" id="session-empty">Sin sesión. Inicia sesión para ver el usuario y los tokens.</p>
+            <div id="session" hidden>
+              <dl class="user" id="user-data"></dl>
+              <div class="token-row">
+                <span>Access token vence en <strong id="countdown">—</strong></span>
+                <button class="btn small" id="toggle-claims" type="button">Ver contenido del JWT</button>
+              </div>
+              <pre class="claims" id="claims" hidden></pre>
+              <div class="actions">
+                <button class="btn" id="btn-me" type="button">GET /me con token</button>
+                <button class="btn" id="btn-refresh" type="button">Renovar (refresh)</button>
+                <button class="btn" id="btn-reuse" type="button" disabled>Reusar refresh anterior</button>
+                <button class="btn danger" id="btn-logout" type="button">Cerrar sesión</button>
+              </div>
+              <p class="hint">Los tokens se guardan solo en memoria: al recargar la página se pierde la sesión.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Otras pruebas</h2>
+            <div class="actions">
+              <button class="btn" id="btn-me-anon" type="button">GET /me sin token</button>
+              <button class="btn" id="btn-me-bad" type="button">GET /me con token falso</button>
+              <button class="btn" id="btn-health" type="button">GET /health</button>
+              <button class="btn" id="btn-lockout" type="button">Probar bloqueo (429)</button>
+            </div>
+            <p class="hint">El bloqueo usa un correo inventado (<code>bloqueo.N@uce.edu.ec</code>), así no bloquea al usuario de prueba.</p>
+          </article>
+        </div>
+
+        <!-- Columna derecha: checklist y registro -->
+        <div class="col">
+          <article class="card">
+            <div class="card-head">
+              <h2>Criterios del issue #1</h2>
+              <button class="btn primary" id="btn-run-all" type="button">Ejecutar todo</button>
+            </div>
+            <ol class="checks" id="checks"></ol>
+            <p class="summary" id="checks-summary"></p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Peticiones</h2>
+              <button class="btn small" id="btn-clear" type="button">Limpiar</button>
+            </div>
+            <ol class="log" id="log"></ol>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/auth-test/main.ts"></script>
+  </body>
+</html>
