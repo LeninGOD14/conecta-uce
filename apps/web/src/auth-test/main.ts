@@ -3,32 +3,8 @@
  * `npm run dev:web` y no forma parte del build de producción.
  * Las llamadas van a /api/... y el proxy de Vite las reenvía al backend en localhost:8080.
  */
+import type { ApiError, AuthResponse, UserResponse } from '@conectauce/contracts';
 import './auth-test.css';
-
-interface UserResponse {
-  id: string;
-  email: string;
-  fullName: string;
-  role: string;
-  faculty: string | null;
-  career: string | null;
-  avatarUrl: string | null;
-}
-
-interface AuthResponse {
-  accessToken: string;
-  tokenType: string;
-  expiresIn: number;
-  refreshToken: string;
-  user: UserResponse;
-}
-
-interface ApiError {
-  status: number;
-  code: string;
-  message: string;
-  fieldErrors?: Record<string, string>;
-}
 
 interface CallResult<T = unknown> {
   status: number;

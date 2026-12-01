@@ -8,6 +8,29 @@ Java 21 / Spring Boot 4.1.2 / PostgreSQL 17.
 2. Desde `backend/`: `mvn spring-boot:run`.
 3. Probar `GET http://localhost:8080/api/v1/health`.
 
+## Pruebas
+
+```bash
+mvn test                                          # todas (no necesitan base de datos)
+mvn test -Dtest=AuthServiceTest                   # una clase
+mvn test -Dtest=AuthServiceTest#shouldBlockAfterRepeatedFailures   # un método
+mvn verify                                        # lo que ejecuta la CI
+```
+
+## Estructura
+
+Monolito modular con Domain-Driven Design: un paquete por contexto delimitado (`identidad`, y en el futuro `muro`, `foro`, `clasificados`, `moderacion`) más el kernel compartido `shared`. Cada contexto se divide en `domain`, `application`, `infrastructure` e `interfaces/rest`. Las reglas y el ejemplo de cómo agregar un contexto están en [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
+
+```text
+com.conectauce
+├── shared/       # DomainException, ApiError, GlobalExceptionHandler, salud, seguridad, CORS, Clock
+└── identidad/
+    ├── domain/          # AppUser, RefreshToken, InstitutionalEmail, IdentityErrors, puertos de repositorio
+    ├── application/     # AuthService, LoginAttemptService, puertos TokenProvider y PasswordHasher
+    ├── infrastructure/  # Adaptadores JPA, JwtTokenProvider, BCryptPasswordHasher, DevUserSeeder
+    └── interfaces/rest/ # AuthController y DTO
+```
+
 ## Configuración
 
 Las propiedades se leen desde variables de entorno. Consulta `.env.example` como referencia. No cargues `.env` en Git.
