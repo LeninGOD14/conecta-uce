@@ -1,4 +1,4 @@
-package com.conectauce.config;
+package com.conectauce.shared.infrastructure.config;
 
 import java.util.Arrays;
 import java.util.List;

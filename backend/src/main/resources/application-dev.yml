@@ -1,0 +1,5 @@
+# Solo desarrollo local. No activar el perfil "dev" en producción.
+app:
+  dev-user:
+    email: ${DEV_USER_EMAIL:prueba@uce.edu.ec}
+    password: ${DEV_USER_PASSWORD:ConectaUCE_dev_2026}
