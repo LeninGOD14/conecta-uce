@@ -44,7 +44,7 @@ La CI de frontend ejecuta `npm install`, `npm run build:web` y `npm run typechec
 Monorepo con un **monolito modular Spring Boot organizado con DDD** como única fuente de verdad y tres clientes que consumen la misma API REST (`/api/v1`). La guía completa está en `docs/ARCHITECTURE.md`.
 
 ### Backend: contextos y capas
-Paquetes de primer nivel bajo `com.conectauce`: `shared` (kernel compartido) y un paquete por contexto delimitado. Hoy solo existe `identidad`; los previstos son `muro`, `foro`, `clasificados`, `moderacion`. Cada contexto tiene:
+Paquetes de primer nivel bajo `com.conectauce`: `shared` (kernel compartido) y un paquete por contexto delimitado. Hoy existen `identidad` y `foro` (categorías y preguntas; faltan respuestas/Respuesta Útil y búsqueda); los previstos son `muro`, `clasificados`, `moderacion`. Cada contexto tiene:
 
 - `domain/model`: entidades/agregados con comportamiento (`AppUser.assertCanSignIn()`, `RefreshToken.isExpiredAt()`), value objects (`InstitutionalEmail`) y enums. Las entidades llevan anotaciones JPA (decisión pragmática documentada).
 - `domain/repository`: puertos (interfaces sin Spring Data).

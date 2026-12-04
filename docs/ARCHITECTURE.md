@@ -21,7 +21,7 @@ Cada contexto delimitado (*bounded context*) es un paquete de primer nivel bajo 
 | Kernel compartido | `shared` | Implementado: errores, salud, seguridad, CORS, reloj |
 | Identidad | `identidad` | Login, refresh, logout y `/me`. Faltan registro, verificación y recuperación |
 | Muro | `muro` | Pendiente (las tablas ya existen en `V1`) |
-| Foros | `foro` | Pendiente (las tablas ya existen en `V1`) |
+| Foros | `foro` | Categorías y preguntas (HU03, RN-03). Faltan respuestas/Respuesta Útil y búsqueda |
 | Clasificados | `clasificados` | Pendiente |
 | Moderación | `moderacion` | Pendiente |
 

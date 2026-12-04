@@ -66,3 +66,31 @@ export interface AuthResponse {
   refreshToken: string;
   user: UserResponse;
 }
+
+// ---- Foro (/api/v1/foro) -------------------------------------------------
+
+export type QuestionStatus = 'OPEN' | 'RESOLVED' | 'CLOSED';
+
+export interface ForumCategoryResponse {
+  id: string;
+  name: string;
+  description: string | null;
+}
+
+export interface ForumQuestionRequest {
+  categoryId: string;
+  title: string;
+  content: string;
+}
+
+/** El autor se referencia solo por `authorId`; no incluye datos de identidad. */
+export interface ForumQuestionResponse {
+  id: string;
+  authorId: string;
+  categoryId: string;
+  title: string;
+  content: string;
+  status: QuestionStatus;
+  createdAt: string;
+  updatedAt: string;
+}
