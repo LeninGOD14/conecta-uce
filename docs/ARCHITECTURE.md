@@ -21,7 +21,7 @@ Cada contexto delimitado (*bounded context*) es un paquete de primer nivel bajo 
 | Kernel compartido | `shared` | Implementado: errores, salud, seguridad, CORS, reloj |
 | Identidad | `identidad` | Login, refresh, logout y `/me`. Faltan registro, verificación y recuperación |
 | Muro | `muro` | Pendiente (las tablas ya existen en `V1`) |
-| Foros | `foro` | Pendiente (las tablas ya existen en `V1`) |
+| Foros | `foro` | Categorías, preguntas (HU03, RN-03) y búsqueda/filtros (HU06). Falta respuestas/Respuesta Útil |
 | Clasificados | `clasificados` | Pendiente |
 | Moderación | `moderacion` | Pendiente |
 
@@ -58,12 +58,12 @@ Reglas:
 
 - **Entidades JPA en el dominio.** `AppUser` y `RefreshToken` llevan anotaciones JPA en lugar de tener un modelo de persistencia separado con mapeadores. Evita duplicar cada clase mientras el proyecto es un prototipo. Si el modelo de dominio y la tabla empiezan a divergir, se separan.
 - **`@Service` y `@Transactional` en application.** Se acepta la dependencia de Spring en los casos de uso.
-- **Errores de negocio sin HTTP.** El dominio lanza `DomainException` con un tipo (`UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`, `RATE_LIMITED`) y un `code`. `shared/interfaces/rest/GlobalExceptionHandler` traduce el tipo a estado HTTP.
+- **Errores de negocio sin HTTP.** El dominio lanza `DomainException` con un tipo (`UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `CONFLICT`, `RATE_LIMITED`, `VALIDATION`) y un `code`. `shared/interfaces/rest/GlobalExceptionHandler` traduce el tipo a estado HTTP.
 
 ### Kernel compartido (`shared`)
 
-- `shared/domain`: `DomainException`.
-- `shared/interfaces/rest`: `ApiError`, `GlobalExceptionHandler`, `HealthController`.
+- `shared/domain`: `DomainException`, `PageRequest` y `Page<T>` (paginación).
+- `shared/interfaces/rest`: `ApiError`, `PageResponse<T>`, `GlobalExceptionHandler`, `HealthController`.
 - `shared/infrastructure/security`: `SecurityConfig` (rutas públicas, resource server JWT), `JwtConfig`, `JwtProperties`, `SecurityErrorHandler` (401/403 con formato `ApiError`).
 - `shared/infrastructure/config`: `CorsConfig`, `ClockConfig` (un `Clock` inyectable para probar reglas con fechas).
 
@@ -75,6 +75,29 @@ Reglas:
 4. Implementar el puerto en `infrastructure/persistence` y el controlador en `interfaces/rest`.
 5. Si la tabla no existe, crear la siguiente migración Flyway.
 6. Agregar los tipos de la API en `packages/contracts`.
+
+### Ejemplo: listar con paginación compartida
+
+```java
+// application: el caso de uso recibe PageRequest y devuelve Page<T> (no un DTO HTTP)
+public Page<Publicacion> listar(PageRequest pageRequest) {
+    List<Publicacion> items = repository.findAll(pageRequest);
+    long total = repository.count();
+    return Page.of(items, pageRequest, total);
+}
+
+// interfaces/rest: el controlador valida page/size/sort y arma el PageResponse
+@GetMapping
+public PageResponse<PublicacionResponse> listar(
+        @RequestParam(required = false) Integer page,
+        @RequestParam(required = false) Integer size,
+        @RequestParam(required = false) String sort) {
+    PageRequest pageRequest = PageRequest.of(page, size, sort, Set.of("createdAt", "title"));
+    return PageResponse.from(service.listar(pageRequest), PublicacionResponse::from);
+}
+```
+
+`PageRequest.of` valida `page`, `size` y `sort` contra los campos permitidos por el recurso y lanza `DomainException` (tipo `VALIDATION`) si algo no es válido; `GlobalExceptionHandler` lo traduce a `400` con `ApiError`.
 
 ## Clientes
 
@@ -89,7 +112,7 @@ Reglas:
 - Formato: JSON UTF-8.
 - Fechas: ISO-8601 en UTC.
 - Identificadores: UUID.
-- Paginación (cuando exista): `page`, `size`, `sort`.
+- Paginación: query params `page` (base 0, por defecto 0), `size` (por defecto 20, máximo 50) y `sort` (`campo` o `campo,asc|desc`); la respuesta es `PageResponse<T>` (`items`, `page`, `size`, `totalItems`, `totalPages`). `page`/`size`/`sort` inválidos responden `400` con `ApiError` (`INVALID_PAGE`, `INVALID_SIZE`, `INVALID_SORT_FIELD`, `INVALID_SORT_DIRECTION`).
 - Errores: formato uniforme (`timestamp`, `status`, `code`, `message`, `path`, `fieldErrors`).
 - Autenticación: access token JWT de 15 minutos en `Authorization: Bearer` y refresh token opaco de un solo uso (7 días). Detalles en [backend/README.md](../backend/README.md). No guardar tokens en `localStorage` ni en variables `EXPO_PUBLIC_*`.
 
@@ -97,6 +120,7 @@ Reglas:
 
 - `V1__initial_schema.sql`: usuario, muro (publicaciones, comentarios, reacciones) y foros (categorías, preguntas, respuestas, votos).
 - `V2__refresh_token.sql`: refresh tokens del login.
+- `V3__forum_question_search.sql`: columna generada `search_vector` (tsvector) e índice GIN sobre `forum_question` para la búsqueda de texto completo (HU06).
 
 Hibernate valida el esquema (`ddl-auto: validate`): cada entidad nueva necesita su migración. Las migraciones aplicadas no se editan; los cambios van en una migración nueva con el siguiente número.
 
