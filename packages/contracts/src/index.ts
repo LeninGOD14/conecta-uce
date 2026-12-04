@@ -22,6 +22,19 @@ export interface ApiError {
   fieldErrors: Record<string, string>;
 }
 
+/**
+ * Formato uniforme de listados paginados (`shared/interfaces/rest/PageResponse`).
+ * Query params de la petición: `page` (base 0, por defecto 0), `size` (por defecto 20, máximo 50)
+ * y `sort` (`"campo"` o `"campo,asc|desc"`).
+ */
+export interface PageResponse<T> {
+  items: T[];
+  page: number;
+  size: number;
+  totalItems: number;
+  totalPages: number;
+}
+
 // ---- Identidad (/api/v1/auth) -------------------------------------------
 
 export type UserRole = 'STUDENT' | 'MODERATOR' | 'ADMIN';
