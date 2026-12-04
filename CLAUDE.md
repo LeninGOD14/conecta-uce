@@ -56,7 +56,10 @@ Paquetes de primer nivel bajo `com.conectauce`: `shared` (kernel compartido) y u
 Un contexto no importa clases de otro (solo de `shared`); entre contextos se referencia por `UUID`. `V1__initial_schema.sql` ya contiene las tablas de muro y foros sin código Java todavía.
 
 ### Errores
-El dominio lanza `DomainException(Type, code, message)`, sin HTTP. `shared/interfaces/rest/GlobalExceptionHandler` traduce `Type` a estado (`UNAUTHENTICATED→401`, `FORBIDDEN→403`, `NOT_FOUND→404`, `CONFLICT→409`, `RATE_LIMITED→429`) y responde con `ApiError` (`timestamp`, `status`, `code`, `message`, `path`, `fieldErrors`). Los 401/403 de Spring Security salen con el mismo formato desde `SecurityErrorHandler`.
+El dominio lanza `DomainException(Type, code, message)`, sin HTTP. `shared/interfaces/rest/GlobalExceptionHandler` traduce `Type` a estado (`UNAUTHENTICATED→401`, `FORBIDDEN→403`, `NOT_FOUND→404`, `CONFLICT→409`, `RATE_LIMITED→429`, `VALIDATION→400`) y responde con `ApiError` (`timestamp`, `status`, `code`, `message`, `path`, `fieldErrors`). Los 401/403 de Spring Security salen con el mismo formato desde `SecurityErrorHandler`.
+
+### Paginación
+Mecanismo compartido en `shared` (`PageRequest.of(page, size, sort, allowedSortFields)` valida y normaliza; `Page<T>` es el resultado de dominio que devuelven los casos de uso; `PageResponse<T>` es el DTO HTTP). `size` por defecto 20, máximo 50; `page` base 0; `sort` es `"campo"` o `"campo,asc|desc"` validado contra los campos permitidos por el recurso. Entradas inválidas lanzan `DomainException(VALIDATION, ...)` vía `PaginationErrors`.
 
 ### Autenticación (contrato completo en `backend/README.md`)
 - Access token JWT HS256 (15 min) emitido por `JwtTokenProvider`; el backend actúa como resource server y el claim `role` se mapea a `ROLE_STUDENT|MODERATOR|ADMIN` en `SecurityConfig`. El `sub` es el `UUID` del usuario.
