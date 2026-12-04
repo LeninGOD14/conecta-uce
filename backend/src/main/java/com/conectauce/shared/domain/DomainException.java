@@ -7,7 +7,7 @@ package com.conectauce.shared.domain;
 public class DomainException extends RuntimeException {
 
     public enum Type {
-        UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, CONFLICT, RATE_LIMITED
+        UNAUTHENTICATED, FORBIDDEN, NOT_FOUND, CONFLICT, RATE_LIMITED, VALIDATION
     }
 
     private final Type type;
