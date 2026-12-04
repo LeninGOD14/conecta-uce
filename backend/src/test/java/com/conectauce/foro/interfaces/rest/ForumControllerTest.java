@@ -1,5 +1,6 @@
 package com.conectauce.foro.interfaces.rest;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -16,6 +17,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.conectauce.foro.application.ForumService;
 import com.conectauce.foro.domain.ForoErrors;
 import com.conectauce.foro.domain.model.ForumQuestion;
+import com.conectauce.foro.domain.model.ForumQuestionFilter;
+import com.conectauce.foro.domain.model.QuestionStatus;
 import com.conectauce.shared.domain.Page;
 import com.conectauce.shared.infrastructure.config.ClockConfig;
 import com.conectauce.shared.infrastructure.security.JwtConfig;
@@ -24,6 +27,7 @@ import com.conectauce.shared.infrastructure.security.SecurityErrorHandler;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
@@ -139,7 +143,7 @@ class ForumControllerTest {
     @Test
     void shouldListQuestionsPaginated() throws Exception {
         ForumQuestion question = ForumQuestion.publicar(authorId, categoryId, "título", "contenido");
-        when(forumService.listQuestions(eq(categoryId), any()))
+        when(forumService.listQuestions(any(), any()))
                 .thenReturn(new Page<>(List.of(question), 0, 20, 1, 1));
 
         mvc.perform(get("/api/v1/foro/preguntas")
@@ -148,5 +152,24 @@ class ForumControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items[0].title").value("título"))
                 .andExpect(jsonPath("$.totalItems").value(1));
+    }
+
+    @Test
+    void shouldCombineSearchAndFilters() throws Exception {
+        when(forumService.listQuestions(any(), any())).thenReturn(new Page<>(List.of(), 0, 20, 0, 0));
+
+        mvc.perform(get("/api/v1/foro/preguntas")
+                        .with(jwt().jwt(jwt -> jwt.subject(authorId.toString())))
+                        .param("q", "inscripción")
+                        .param("status", "OPEN")
+                        .param("from", "2026-01-01T00:00:00Z")
+                        .param("to", "2026-12-31T23:59:59Z"))
+                .andExpect(status().isOk());
+
+        ArgumentCaptor<ForumQuestionFilter> captor = ArgumentCaptor.forClass(ForumQuestionFilter.class);
+        verify(forumService).listQuestions(captor.capture(), any());
+        ForumQuestionFilter filter = captor.getValue();
+        assertEquals("inscripción", filter.text());
+        assertEquals(QuestionStatus.OPEN, filter.status());
     }
 }

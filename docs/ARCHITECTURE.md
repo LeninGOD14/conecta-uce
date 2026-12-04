@@ -21,7 +21,7 @@ Cada contexto delimitado (*bounded context*) es un paquete de primer nivel bajo 
 | Kernel compartido | `shared` | Implementado: errores, salud, seguridad, CORS, reloj |
 | Identidad | `identidad` | Login, refresh, logout y `/me`. Faltan registro, verificación y recuperación |
 | Muro | `muro` | Pendiente (las tablas ya existen en `V1`) |
-| Foros | `foro` | Categorías y preguntas (HU03, RN-03). Faltan respuestas/Respuesta Útil y búsqueda |
+| Foros | `foro` | Categorías, preguntas (HU03, RN-03) y búsqueda/filtros (HU06). Falta respuestas/Respuesta Útil |
 | Clasificados | `clasificados` | Pendiente |
 | Moderación | `moderacion` | Pendiente |
 
@@ -120,6 +120,7 @@ public PageResponse<PublicacionResponse> listar(
 
 - `V1__initial_schema.sql`: usuario, muro (publicaciones, comentarios, reacciones) y foros (categorías, preguntas, respuestas, votos).
 - `V2__refresh_token.sql`: refresh tokens del login.
+- `V3__forum_question_search.sql`: columna generada `search_vector` (tsvector) e índice GIN sobre `forum_question` para la búsqueda de texto completo (HU06).
 
 Hibernate valida el esquema (`ddl-auto: validate`): cada entidad nueva necesita su migración. Las migraciones aplicadas no se editan; los cambios van en una migración nueva con el siguiente número.
 

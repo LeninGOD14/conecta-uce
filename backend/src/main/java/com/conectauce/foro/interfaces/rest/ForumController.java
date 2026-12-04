@@ -2,10 +2,13 @@ package com.conectauce.foro.interfaces.rest;
 
 import com.conectauce.foro.application.ForumService;
 import com.conectauce.foro.domain.model.ForumQuestion;
+import com.conectauce.foro.domain.model.ForumQuestionFilter;
+import com.conectauce.foro.domain.model.QuestionStatus;
 import com.conectauce.shared.domain.Page;
 import com.conectauce.shared.domain.PageRequest;
 import com.conectauce.shared.interfaces.rest.PageResponse;
 import jakarta.validation.Valid;
+import java.time.Instant;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -43,11 +46,16 @@ public class ForumController {
     @GetMapping("/preguntas")
     public PageResponse<ForumQuestionResponse> listQuestions(
             @RequestParam(required = false) UUID categoryId,
+            @RequestParam(required = false) QuestionStatus status,
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) Instant from,
+            @RequestParam(required = false) Instant to,
             @RequestParam(required = false) Integer page,
             @RequestParam(required = false) Integer size,
             @RequestParam(required = false) String sort) {
         PageRequest pageRequest = PageRequest.of(page, size, sort, SORTABLE_FIELDS);
-        Page<ForumQuestion> questions = forumService.listQuestions(categoryId, pageRequest);
+        ForumQuestionFilter filter = new ForumQuestionFilter(categoryId, status, q, from, to);
+        Page<ForumQuestion> questions = forumService.listQuestions(filter, pageRequest);
         return PageResponse.from(questions, ForumQuestionResponse::from);
     }
 

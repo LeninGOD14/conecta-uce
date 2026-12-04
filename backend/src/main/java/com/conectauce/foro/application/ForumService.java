@@ -3,6 +3,7 @@ package com.conectauce.foro.application;
 import com.conectauce.foro.domain.ForoErrors;
 import com.conectauce.foro.domain.model.ForumCategory;
 import com.conectauce.foro.domain.model.ForumQuestion;
+import com.conectauce.foro.domain.model.ForumQuestionFilter;
 import com.conectauce.foro.domain.repository.ForumCategoryRepository;
 import com.conectauce.foro.domain.repository.ForumQuestionRepository;
 import com.conectauce.shared.domain.Page;
@@ -56,8 +57,8 @@ public class ForumService {
     }
 
     @Transactional(readOnly = true)
-    public Page<ForumQuestion> listQuestions(UUID categoryId, PageRequest pageRequest) {
-        return questions.search(categoryId, pageRequest);
+    public Page<ForumQuestion> listQuestions(ForumQuestionFilter filter, PageRequest pageRequest) {
+        return questions.search(filter, pageRequest);
     }
 
     private ForumQuestion findQuestionOrThrow(UUID questionId) {

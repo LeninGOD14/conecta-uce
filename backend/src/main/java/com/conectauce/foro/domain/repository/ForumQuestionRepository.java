@@ -1,6 +1,7 @@
 package com.conectauce.foro.domain.repository;
 
 import com.conectauce.foro.domain.model.ForumQuestion;
+import com.conectauce.foro.domain.model.ForumQuestionFilter;
 import com.conectauce.shared.domain.Page;
 import com.conectauce.shared.domain.PageRequest;
 import java.util.Optional;
@@ -15,6 +16,5 @@ public interface ForumQuestionRepository {
 
     void deleteById(UUID id);
 
-    /** @param categoryId {@code null} para listar de todas las categorías. */
-    Page<ForumQuestion> search(UUID categoryId, PageRequest pageRequest);
+    Page<ForumQuestion> search(ForumQuestionFilter filter, PageRequest pageRequest);
 }

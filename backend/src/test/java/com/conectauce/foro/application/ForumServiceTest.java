@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 
 import com.conectauce.foro.domain.model.ForumCategory;
 import com.conectauce.foro.domain.model.ForumQuestion;
+import com.conectauce.foro.domain.model.ForumQuestionFilter;
 import com.conectauce.foro.domain.repository.ForumCategoryRepository;
 import com.conectauce.foro.domain.repository.ForumQuestionRepository;
 import com.conectauce.shared.domain.DomainException;
@@ -103,10 +104,11 @@ class ForumServiceTest {
     @Test
     void shouldDelegateListingToRepository() {
         PageRequest pageRequest = PageRequest.of(0, 10, null, Set.of());
+        ForumQuestionFilter filter = new ForumQuestionFilter(categoryId, null, null, null, null);
         Page<ForumQuestion> expected = new Page<>(java.util.List.of(), 0, 10, 0, 0);
-        when(questions.search(categoryId, pageRequest)).thenReturn(expected);
+        when(questions.search(filter, pageRequest)).thenReturn(expected);
 
-        Page<ForumQuestion> result = service.listQuestions(categoryId, pageRequest);
+        Page<ForumQuestion> result = service.listQuestions(filter, pageRequest);
 
         assertEquals(expected, result);
     }
