@@ -192,7 +192,15 @@ La verificación institucional **no está implementada todavía**. Aceptar una d
 
 El backend solo deja públicos los endpoints de salud y `POST` de `/api/v1/auth/login`, `/refresh` y `/logout`; el resto exige `Authorization: Bearer <accessToken>`. El login solo admite cuentas ya marcadas como verificadas en la base (por ejemplo, el usuario del perfil `dev`). No se debe publicar el prototipo con endpoints de negocio abiertos. Las políticas de moderación, privacidad, tratamiento de datos personales y uso de imágenes deben definirse antes del piloto.
 
-## 9. Documentación oficial de las tecnologías
+## 9. Diseño y prototipos (Figma)
+
+- **Archivo completo de diseño:** [ConectaUCE Mobile & Web en Figma](https://www.figma.com/design/AxLrTVs32MX7PxaTto2G1W)
+- **Prototipo interactivo Móvil (`390×844`):** [Ver flujo móvil](https://www.figma.com/proto/AxLrTVs32MX7PxaTto2G1W/ConectaUCE-Mobile?node-id=3-2&starting-point-node-id=3-2)
+- **Prototipo interactivo Web (`1440×900`):** [Ver flujo web](https://www.figma.com/proto/AxLrTVs32MX7PxaTto2G1W/ConectaUCE-Mobile?node-id=37-12&starting-point-node-id=37-12)
+
+*(Nota de Issue #19: las pantallas HU01–HU09 en móvil y web ya están diseñadas y enlazadas; queda pendiente ajustar las decisiones finales del Bloque 02 una vez se cierre el Issue #8.)*
+
+## 10. Documentación oficial de las tecnologías
 
 - [Spring Boot](https://spring.io/projects/spring-boot)
 - [Spring Security](https://spring.io/projects/spring-security)
