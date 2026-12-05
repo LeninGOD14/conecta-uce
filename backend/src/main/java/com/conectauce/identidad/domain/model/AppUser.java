@@ -125,4 +125,17 @@ public class AppUser {
     public UserRole getRole() {
         return role;
     }
+
+    public void changeRole(UserRole newRole) {
+        if (newRole == null) {
+            throw new IllegalArgumentException("El rol no puede ser nulo");
+        }
+        this.role = newRole;
+        this.updatedAt = Instant.now();
+    }
+
+    public void suspend() {
+        this.accountStatus = AccountStatus.SUSPENDED;
+        this.updatedAt = Instant.now();
+    }
 }

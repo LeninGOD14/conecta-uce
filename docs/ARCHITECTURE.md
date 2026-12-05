@@ -64,8 +64,13 @@ Reglas:
 
 - `shared/domain`: `DomainException`.
 - `shared/interfaces/rest`: `ApiError`, `GlobalExceptionHandler`, `HealthController`.
-- `shared/infrastructure/security`: `SecurityConfig` (rutas públicas, resource server JWT), `JwtConfig`, `JwtProperties`, `SecurityErrorHandler` (401/403 con formato `ApiError`).
+- `shared/infrastructure/security`: `SecurityConfig` (rutas públicas, `@EnableMethodSecurity`, resource server JWT), `AuthenticatedUserProvider` (extrae `UUID` del claim `sub` y el rol sin depender de `identidad`), `JwtConfig`, `JwtProperties`, `SecurityErrorHandler` (401/403 con formato `ApiError`).
 - `shared/infrastructure/config`: `CorsConfig`, `ClockConfig` (un `Clock` inyectable para probar reglas con fechas).
+
+#### Cómo proteger un endpoint por rol y obtener el usuario actual
+
+1. Anota el método del controlador (o caso de uso) con `@PreAuthorize("hasRole('ADMIN')")` o `@PreAuthorize("hasAnyRole('MODERATOR', 'ADMIN')")`. Los tokens JWT mapean el claim `role` al prefijo `ROLE_`, y las denegaciones devuelven HTTP `403` en formato `ApiError` mediante `SecurityErrorHandler`.
+2. Para obtener el `UUID` del usuario autenticado desde cualquier contexto sin importar `identidad`, inyecta `AuthenticatedUserProvider` y llama a `authenticatedUserProvider.currentUserId()` (o `currentUserRole()`).
 
 ### Cómo agregar un contexto nuevo (ejemplo: muro)
 

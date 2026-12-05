@@ -53,3 +53,62 @@ export interface AuthResponse {
   refreshToken: string;
   user: UserResponse;
 }
+
+export interface ChangeUserRoleRequest {
+  role: UserRole;
+}
+
+// ---- Moderación (/api/v1/moderacion) -------------------------------------
+
+export type ReportContentType = 'PUBLICACION' | 'PREGUNTA' | 'RESPUESTA' | 'ARTICULO';
+
+export type ReportStatus = 'PENDING' | 'DISMISSED' | 'RESOLVED';
+
+export type ModerationAction =
+  | 'DISMISS_REPORT'
+  | 'HIDE_CONTENT'
+  | 'DELETE_CONTENT'
+  | 'SUSPEND_USER';
+
+export interface CreateReportRequest {
+  contentId: string;
+  contentType: ReportContentType;
+  targetAuthorId?: string | null;
+  reason: string;
+}
+
+export interface ContentReportResponse {
+  id: string;
+  reporterId: string;
+  contentId: string;
+  contentType: ReportContentType;
+  targetAuthorId: string | null;
+  reason: string;
+  status: ReportStatus;
+  reviewedById: string | null;
+  reviewedAt: string | null;
+  createdAt: string;
+}
+
+export interface ModerationActionRequest {
+  action: ModerationAction;
+  targetUserId?: string | null;
+  reason: string;
+}
+
+export interface ModerationAuditLogResponse {
+  id: string;
+  reportId: string;
+  moderatorId: string;
+  action: ModerationAction;
+  contentId: string;
+  contentType: ReportContentType;
+  targetUserId: string | null;
+  reason: string;
+  createdAt: string;
+}
+
+export interface ModerationActionResultResponse {
+  report: ContentReportResponse;
+  auditLog: ModerationAuditLogResponse;
+}

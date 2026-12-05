@@ -37,4 +37,9 @@ public final class IdentityErrors {
     public static DomainException sessionNoLongerValid() {
         return new DomainException(UNAUTHENTICATED, "UNAUTHORIZED", "La sesión ya no es válida");
     }
+
+    public static DomainException userNotFound() {
+        return new DomainException(com.conectauce.shared.domain.DomainException.Type.NOT_FOUND,
+                "USER_NOT_FOUND", "Usuario no encontrado");
+    }
 }
