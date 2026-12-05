@@ -1,0 +1,42 @@
+name: Deploy Staging (develop)
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+jobs:
+  verify-before-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Verificar backend
+        working-directory: backend
+        run: mvn --batch-mode --no-transfer-progress verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13'
+      - name: Compilar web
+        run: npm install && npm run build:web
+
+  deploy:
+    needs: verify-before-deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar despliegue de backend en Render
+        if: ${{ secrets.RENDER_DEPLOY_HOOK_BACKEND != '' }}
+        run: curl -fsSL -X POST "${{ secrets.RENDER_DEPLOY_HOOK_BACKEND }}"
+
+      - name: Disparar despliegue de web en Render
+        if: ${{ secrets.RENDER_DEPLOY_HOOK_WEB != '' }}
+        run: curl -fsSL -X POST "${{ secrets.RENDER_DEPLOY_HOOK_WEB }}"
+
+      - name: Verificar /api/v1/health en staging
+        if: ${{ secrets.STAGING_API_URL != '' }}
+        run: curl -fsSL "${{ secrets.STAGING_API_URL }}/api/v1/health"
